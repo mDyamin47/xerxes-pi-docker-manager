@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "name": "Xerxes Pi Docker Manager",
+    "purpose": "Approved Docker container definitions for the Xerxes Pi Administration Software prototype."
+  },
+  "defaults": {
+    "projectLabel": "xerxes-pi",
+    "managedBy": "xerxes-admin",
+    "restartPolicy": "unless-stopped"
+  },
+  "applications": [
+    {
+      "id": "nginx",
+      "displayName": "Nginx Web Server",
+      "category": "Web Server",
+      "description": "Test web server proving Docker container creation, port mapping, status checking, and removal.",
+      "enabled": true,
+      "approved": true,
+      "docker": {
+        "image": "nginx",
+        "tag": "latest",
+        "containerName": "xerxes-nginx",
+        "restartPolicy": "unless-stopped"
+      },
+      "ports": [
+        {
+          "hostPort": 8080,
+          "containerPort": 80,
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "./data/nginx/html",
+          "containerPath": "/usr/share/nginx/html",
+          "readOnly": true
+        }
+      ],
+      "environment": [],
+      "resources": {
+        "memoryLimit": "256m",
+        "cpuLimit": "0.50"
+      }
+    }
+  ]
+}
